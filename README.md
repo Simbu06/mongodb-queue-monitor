@@ -1,19 +1,22 @@
 # MongoDB Queue Monitor
 
-Track transitions into status 209 across five MongoDB sources and report each night shift in Google Sheets.
+![Shift timeline from 22:00 to 07:00 IST](docs/shift.svg)
+
+A queue enters status `209` at 23:58. A second queue follows at 00:02. Both land in the Google Sheets tab dated for the evening the shift began.
+
+### Reading the monitor
+
+The monitor groups transitions by **server, queue ID and website code**. In the five-server demo, queue 1001 on server 1 produces separate rows for sites 1 and 2. Their counts are 15 and 4.
+
+[Source listeners](sources.py) → [SQLite journal](journal.py) → [Sheet writer](sheets.py)
+
+### Five-source demo
 
 ![One queue across five sources — synthetic demo output](docs/snapshot.svg)
 
-**One queue across five sources** · [Plain text](docs/output.txt)
+[Read the demo output](docs/output.txt)
 
-Queue 1001 appears twice on server 1 because its website codes differ. The monitor keeps separate counts for each source and routes events between 22:00 and 07:00 IST to the date the shift began.
-
-```mermaid
-flowchart LR
-    A["MongoDB"] --> B["Change detection"] --> C["SQLite journal"] --> D["Google Sheets"]
-```
-
-## Try it offline
+## Replay a shift offline
 
 Use Python 3.11 or newer. From the repository root on Linux or macOS, run
 
