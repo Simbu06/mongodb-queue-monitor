@@ -1,0 +1,4 @@
+pymongo>=4.10,<5
+python-dotenv>=1.0,<2
+google-auth[requests]>=2.30,<3
+requests>=2.32,<3
